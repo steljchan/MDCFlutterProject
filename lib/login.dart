@@ -8,13 +8,12 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  // TODO: Add text editing controllers (101)
-  final TextEditingController _usernameController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  final _usernameController = TextEditingController();
+  final _passwordController = TextEditingController();
 
   @override
   void dispose() {
-    // Jangan lupa dispose controller
+    // Dispose controllers ketika widget dihapus
     _usernameController.dispose();
     _passwordController.dispose();
     super.dispose();
@@ -22,6 +21,8 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -32,57 +33,58 @@ class _LoginPageState extends State<LoginPage> {
               children: <Widget>[
                 Image.asset('assets/logo.png', height: 80),
                 const SizedBox(height: 16.0),
-                const Text('Welcome to I:dol!'),
+                Text(
+                  'I:dol',
+                  style: theme.textTheme.headlineSmall,
+                ),
               ],
             ),
             const SizedBox(height: 120.0),
-
-            // [Username]
             TextField(
-              controller: _usernameController, // controller ditetapkan (101)
+              controller: _usernameController,
               decoration: const InputDecoration(
-                filled: true,
                 labelText: 'Username',
               ),
             ),
-
-            // spacer
             const SizedBox(height: 12.0),
-
-            // [Password]
             TextField(
-              controller: _passwordController, // controller ditetapkan (101)
+              controller: _passwordController,
               decoration: const InputDecoration(
-                filled: true,
                 labelText: 'Password',
               ),
               obscureText: true,
             ),
-
             const SizedBox(height: 24.0),
-
-            // TODO: Add button bar (101)
             OverflowBar(
               alignment: MainAxisAlignment.end,
               children: <Widget>[
-                // [CANCEL]
+                // CANCEL
                 TextButton(
                   child: const Text('CANCEL'),
                   onPressed: () {
-                    // TODO: Clear the text fields (101)
                     _usernameController.clear();
                     _passwordController.clear();
                   },
+                  style: TextButton.styleFrom(
+                    foregroundColor: theme.colorScheme.secondary,
+                    shape: const BeveledRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(7.0)),
+                    ),
+                  ),
                 ),
 
-                // [NEXT]
+                // NEXT
                 ElevatedButton(
                   child: const Text('NEXT'),
                   onPressed: () {
-                    // TODO: Show the next page (101)
-                    // Kita gunakan pop agar rute sebelumnya (home) menjadi terlihat kembali
                     Navigator.pop(context);
                   },
+                  style: ElevatedButton.styleFrom(
+                    elevation: 8.0,
+                    shape: const BeveledRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(7.0)),
+                    ),
+                  ),
                 ),
               ],
             ),
