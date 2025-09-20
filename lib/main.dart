@@ -1,72 +1,58 @@
 import 'package:flutter/material.dart';
-import 'home.dart';
-import 'login.dart';
+import 'package:shrine/app.dart';
 
 void main() {
-  runApp(const IdolApp());
+  runApp(const ShrineApp());
 }
 
-class AppColors {
-  static const Color primaryPink = Color(0xFFFF86BC);
-  static const Color blush = Color(0xFFF2AFBC);
-  static const Color redWine = Color(0xFF9E182B);
-  static const Color oatMilk = Color(0xFFF2E0D2);
-  static const Color roseQuartz = Color(0xFFF9CBD6);
-}
-
-class IdolApp extends StatelessWidget {
-  const IdolApp({Key? key}) : super(key: key);
+class HomePage extends StatelessWidget {
+  const HomePage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'I:dol',
-      initialRoute: '/login',
-      routes: {
-        '/': (context) => const HomePage(),
-        '/login': (context) => const LoginPage(),
-      },
-      theme: ThemeData(
-        // Skema warna
-        colorScheme: const ColorScheme(
-          brightness: Brightness.light,
-          primary: AppColors.primaryPink,
-          onPrimary: Colors.white,
-          secondary: AppColors.blush,
-          onSecondary: Colors.black,
-          error: AppColors.redWine,
-          onError: Colors.white,
-          background: AppColors.oatMilk,
-          onBackground: Colors.black,
-          surface: AppColors.roseQuartz,
-          onSurface: Colors.black,
-        ),
+    return Scaffold(
+      // Supaya UI tidak ketiban keyboard
+      resizeToAvoidBottomInset: false,
 
-        scaffoldBackgroundColor: AppColors.oatMilk,
+      // Background body pakai oat milk
+      backgroundColor: const Color(0xFFF2E0D2),
 
-        textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(
-            foregroundColor: AppColors.primaryPink,
+      appBar: AppBar(
+        // Header pakai rose quartz
+        backgroundColor: const Color(0xFFF9CBD6),
+        title: const Text(
+          'I:dol Ecommerce',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.black, // biar kontras di rose quartz
           ),
         ),
+        centerTitle: true,
 
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.redWine,
-            foregroundColor: Colors.white,
-            shape: BeveledRectangleBorder(
-              borderRadius: BorderRadius.circular(5),
-            ),
+        // Tambahkan ikon-ikon untuk navigasi cepat
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.search, color: Colors.black),
+            onPressed: () {
+              // TODO: Arahkan ke halaman pencarian produk
+            },
           ),
-        ),
+          IconButton(
+            icon: const Icon(Icons.shopping_cart, color: Colors.black),
+            onPressed: () {
+              // TODO: Arahkan ke halaman keranjang
+            },
+          ),
+        ],
+        elevation: 0, // flat modern look
+      ),
 
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: AppColors.roseQuartz,
-          border: const OutlineInputBorder(),
+      // Untuk sekarang, isi masih placeholder
+      body: const Center(
+        child: Text(
+          'You did it!',
+          style: TextStyle(fontSize: 18),
         ),
-
-        fontFamily: 'Roboto',
       ),
     );
   }
