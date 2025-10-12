@@ -2,12 +2,13 @@ name: idol
 description: Learn the basics of using Material Components by building a simple app with core components.
 
 environment:
-  sdk: ">=2.12.0 <3.0.0"
+  sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  intl: ^0.17.0
+  intl: ^0.19.0
+
 
   cupertino_icons: ^1.0.5
   shrine_images: ^2.0.2
@@ -19,10 +20,60 @@ dev_dependencies:
 
 flutter:
   # TODO: Insert Fonts (103)
+  fonts:
+    - family: Rubik
+      fonts:
+        - asset: fonts/Rubik-Regular.ttf
+        - asset: fonts/Rubik-Medium.ttf
+          weight: 500
   uses-material-design: true
   assets:
     - assets/logo.png
+    - assets/slanted_menu.png
+    - assets/nct127/💚NCT 127 'gimme gimme'💚.jpg
+    - assets/nct127/Ay-Yo - The 4th Album Repackage NCT 127.jpg
+    - assets/nct127/NCT 127 - Sticker.jpg
+    - assets/nct127/NCT 127 - 2 Baddies.jpg
+    - assets/nct127/NCT 127 - Favorite.jpg
+    - assets/nct127/NCT 127 - Cherry Bomb.jpg
+    - assets/nct127/NCT 127 - Neo Zone.jpg
+    - assets/nct127/NCT 127 - Regular-Irregular.jpg
+    - assets/nct127/NCT 127 - Superhuman.jpg
+    - assets/nct127/NCT 127 - We Are Superhuman.jpg
+    - assets/nct127/NCT 127 - We Are Superhuman (Japanese Ver.).
+    - assets/nct127/NCT 127 The 2nd Album 'NCT #127 Neo Zone'.jpg
+    - assets/nct127/NCT 127 The 3rd Album 'NCT #127 Neo Zone The Final Round'.jpg
+    - assets/nctu/NCT 2020 RESONANCE.jpg
+    - assets/nctdream/#NCTDREAM 맛_HotSauce_#NCTDREAM_맛_HotSauce.jpg
+    - assets/nctdream/NCT DREAM The 2nd Album 【Glitch Mode】
+    - assets/nctdream/Hello Future cover.jpg
+    - assets/nctdream/‘Broken Melodies’ NCT DREAM The 3rd Album.jpg
+    - assets/nctdream/Moonlight - NCT DREAM.jpg
+    - assets/nctdream/NCT DREAM - We Go Up.jpg
+    - assets/nctdream/NCT DREAM - We Boom.jpg
+    - assets/nctdream/NCT DREAM - Reload.jpg
+    - assets/nctdream/NCT DREAM - We Young.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'Hot Sauce'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'We Are Superhuman'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'Awaken The World'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'Resonance Pt. 1'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'Resonance Pt. 2'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'Universe'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'Candy'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'My First and Last'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'Chewing Gum'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'Dunk Shot'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'Joy'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'Go'.jpg
+    - assets/nctdream/NCT DREAM - The First Album 'Catch Dream'.jpg
+
     # TODO: Add slanted menu asset (104)
+
+
+
+
+
+
     - packages/shrine_images/0-0.jpg
     - packages/shrine_images/1-0.jpg
     - packages/shrine_images/2-0.jpg

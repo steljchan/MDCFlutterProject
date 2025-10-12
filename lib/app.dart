@@ -1,17 +1,47 @@
 import 'package:flutter/material.dart';
+import 'package:idol/login.dart';
 import 'colors.dart';
-import 'home.dart';
 import 'supplemental/cut_corners_border.dart';
+import 'backdrop.dart';
+import 'category_menu_page.dart';
+import 'model/product.dart';
+import 'home.dart';
 
-class IdolApp extends StatelessWidget {
+class IdolApp extends StatefulWidget {
   const IdolApp({Key? key}) : super(key: key);
+
+  @override
+  _IdolAppState createState() => _IdolAppState();
+}
+
+class _IdolAppState extends State<IdolApp> {
+  Category _currentCategory = Category.all;
+
+  void _onCategoryTap(Category category) {
+    setState(() {
+      _currentCategory = category;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'I:dol',
       theme: _kIdolTheme,
-      home: const HomePage(),
+      initialRoute: '/login', // 🔹 Mulai dari halaman login
+      routes: {
+        '/login': (BuildContext context) => const LoginPage(),
+        '/': (BuildContext context) => Backdrop(
+              currentCategory: _currentCategory,
+              frontLayer: HomePage(category: _currentCategory),
+              backLayer: CategoryMenuPage(
+                currentCategory: _currentCategory,
+                onCategoryTap: _onCategoryTap,
+              ),
+              frontTitle: const Text('I:dol'),
+              backTitle: const Text('Menu'),
+            ),
+      },
     );
   }
 }
